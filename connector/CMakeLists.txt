@@ -1,1 +1,2 @@
 add_executable(connector main.cpp)
+target_link_libraries(connector PRIVATE piccolo_core piccolo_warnings)
