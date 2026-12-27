@@ -1,8 +1,10 @@
 build/
+cmake-build-*/
 out/
 .vs/
 .vscode/
 .idea/
+vcpkg_installed/
 CMakeUserPresets.json
 *.user
 *.db
