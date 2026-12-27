@@ -127,6 +127,7 @@ class AnalyteCatalog {                                   // GLU, CRE, ALT... + �
 public:
     bool is_known(std::string_view code) const;
     std::optional<std::string> expected_unit(std::string_view code) const;
+    const std::vector<AnalyteInfo>& entries() const;     // для SampleGenerator і тестів
     static AnalyteCatalog builtin();
 private:
     std::vector<AnalyteInfo> entries_;
@@ -215,6 +216,17 @@ auto u = AnalyteCatalog::builtin().expected_unit("GLU");
 // з string_view: тимчасовий каталог уже знищено → u вказує на звільнену памʼять ❌
 // з std::string: u — власна копія ✓
 ```
+
+#### `AnalyteCatalog::entries()`
+
+**Що робить.** Повертає всі записи каталогу (лише для читання, `const&` — без копії).
+
+**Хто викликає.** `SampleGenerator` — перебирає аналіти, щоб згенерувати результат для кожного;
+тести — перевіряють дані `builtin()` (унікальність кодів, `typical_min < typical_max`).
+
+**Підводний камінь.** Посилання на вектор усередині каталогу — та сама пастка, що й зі `string_view`:
+`AnalyteCatalog::builtin().entries()` → посилання на знищений тимчасовий обʼєкт. Спершу збережи
+каталог у змінну.
 
 #### `AnalyteCatalog::builtin()`
 

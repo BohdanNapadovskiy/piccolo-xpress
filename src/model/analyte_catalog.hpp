@@ -19,6 +19,7 @@ namespace piccolo::model {
         [[nodiscard]] bool is_known(std::string_view code) const;
         [[nodiscard]] std::optional<std::string> expected_unit(std::string_view code) const;
         static AnalyteCatalog builtin();
+        [[nodiscard]] const std::vector<AnalyteInfo>& entries() const;
     private:
         std::vector<AnalyteInfo> entries_;
         [[nodiscard]] const AnalyteInfo* find_entry(std::string_view code) const;

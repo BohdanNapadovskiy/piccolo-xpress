@@ -44,6 +44,10 @@ namespace piccolo::model {
         };
     }
 
+    const std::vector<AnalyteInfo> & AnalyteCatalog::entries() const {
+        return entries_;
+    }
+
     const AnalyteInfo *AnalyteCatalog::find_entry(std::string_view code) const {
         const auto res = std::ranges::find(entries_, code, &AnalyteInfo::code);
         return res != entries_.end() ? &(*res) : nullptr;
