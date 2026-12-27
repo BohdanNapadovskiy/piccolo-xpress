@@ -402,7 +402,7 @@ unescape("abc&F")  → BadEscape      (незакрита)
 (пробіли між записами — лише для читабельності):
 
 ```
-"H|\^&|||PICCOLO_SIM<CR>  P|1||PAT001<CR>  O|1|SAMPLE001<CR>
+"H|\^&|||PICCOLO_SIM<CR>  P|1|PAT001<CR>  O|1|SAMPLE001<CR>
  R|1|^^^GLU|95|mg/dL<CR>  R|2|^^^CRE|0.9|mg/dL<CR>  L|1|N<CR>"
 →
 AstmMessage
@@ -444,7 +444,7 @@ AstmMessage
 
 ```
 AstmMessage{ PAT001 → SAMPLE001 → [GLU 95 mg/dL] }
-→ "H|\^&|||PICCOLO_SIM<CR>P|1||PAT001<CR>O|1|SAMPLE001<CR>R|1|^^^GLU|95|mg/dL<CR>L|1|N<CR>"
+→ "H|\^&|||PICCOLO_SIM<CR>P|1|PAT001<CR>O|1|SAMPLE001<CR>R|1|^^^GLU|95|mg/dL<CR>L|1|N<CR>"
 ```
 
 **Хто викликає.** Емулятор: `SampleGenerator::next()` → `serialize` → `FrameEncoder::split`.
@@ -1752,8 +1752,8 @@ EOT ─────────────────────────�
 
 ## 13. Рішення, які треба прийняти до відповідного етапу
 
-1. **Етап 1** — точні індекси полів H/P/O/R/L у навчальному профілі (напр. у якому полі R код
-   аналіту — `^^^GLU`, 4-й компонент).
+1. ~~**Етап 1** — точні індекси полів H/P/O/R/L у навчальному профілі.~~ Вирішено:
+   `docs/astm-notes.md`, розділ 2.4.
 2. **Етап 2** — `tl::expected` чи власний `Result<T,E>`.
 3. **Етап 5** — passkey чи `shared_ptr<T>(new T)` для приватних конструкторів транспортів.
 4. **Етап 6** — move для `Transaction` чи `optional<Transaction>`; ACK на нерозпарсене повідомлення
